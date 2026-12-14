@@ -37,7 +37,7 @@
         .file-upload-box { width: 100%; border: 2px dashed #3498db; padding: 20px; text-align: center; background: #fff; border-radius: 10px; position: relative; font-weight: bold; transition: 0.2s; font-size: 18px; color: #2980b9; display: flex; flex-direction: column; justify-content: center; }
         .file-upload-box-main-content { cursor: pointer; }
         .file-upload-box-main-content:hover { filter: brightness(0.9); }
-        .upload-desc { font-size: 14px; color: #2c3e50; margin-top: 15px; text-align: center; line-height: 1.8; font-weight: bold; background: #f9f9f9; padding: 12px; border-radius: 8px; border: 1px solid #ddd; }
+        .upload-desc { font-size: 13px; color: #2c3e50; margin-top: 12px; text-align: left; line-height: 1.75; font-weight: bold; background: #f9f9f9; padding: 12px 15px; border-radius: 8px; border: 1px solid #ddd; }
         
         .main-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
         .main-table th { background: #2c3e50; color: white; padding: 8px; border: 1px solid #1a252f; font-size: 14px; position: sticky; top: 0; z-index: 100; }
@@ -79,14 +79,14 @@
         .author-box { position: absolute; right: 15px; bottom: 15px; font-size: 18px; font-weight: bold; color: #2c3e50; background: rgba(255,255,255,0.7); padding: 5px 10px; border-radius: 5px; }
         .author-main { margin-top: 10px; text-align: right; font-size: 14px; font-weight: bold; color: #2c3e50; }
 
-        .merge-btn-wrapper { margin-top: 20px; }
+        .merge-btn-wrapper { margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
         .merge-link-btn {
-            padding: 10px 20px;
+            padding: 9px 16px;
             background: white;
             color: #3498db;
             border-radius: 8px;
             text-decoration: none;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             display: inline-block;
             transition: 0.2s;
@@ -96,6 +96,22 @@
         .merge-link-btn:hover {
             background: #3498db;
             color: white;
+        }
+        .template-link-btn {
+            padding: 9px 16px;
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.2s;
+            border: 2px solid #27ae60;
+            cursor: pointer;
+        }
+        .template-link-btn:hover {
+            background: #219150;
+            border-color: #219150;
         }
         
         .modal-backdrop {
@@ -126,7 +142,7 @@
 <body>
 
 <div class="container">
-    <button id="floating-undo" class="floating-undo" style="display:none;" onclick="undoMove()"><span>↩️</span><span>되돌리기</span></button>
+    <button id="floating-undo" class="floating-undo" style="display:none;" onclick="undoMove()"><span>↩</span><span>되돌리기</span></button>
 
     <div id="top-ctrl" class="top-controls" style="display:none;">
         <div class="storage-group">
@@ -176,13 +192,13 @@
         </div>
         
         <div>
-            <button class="btn undo-btn" onclick="undoMove()">↩️ 되돌리기</button>
+            <button class="btn undo-btn" onclick="undoMove()">↩ 되돌리기</button>
             <button class="btn reset-btn" onclick="resetToInitial()">🔄 초기화</button>
         </div>
     </div>
 
     <div id="hakpok-area" class="hakpok-input-area" style="display:none;">
-        <strong>⚠️ 학폭/분리대상:</strong> 
+        <strong>⚠ 학폭/분리대상:</strong> 
         <input type="text" id="conflict-rules" style="width:70%; padding:5px;" placeholder="예: 홍길동:이장군,오장어 / 이순신:나가오" oninput="pushHistory(); renderTable()">
     </div>
 
@@ -204,7 +220,7 @@
             진급 <input type="number" id="next-count" value="1"> 반
         </div>
         <div class="setup-input-group" style="background: #fff; padding: 25px; border-radius: 8px; display: inline-block; border: 1px solid #dee2e6; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);">
-            <strong style="font-size:18px; color:#2980b9;">⚙️ 자동 배정 규칙 설정</strong>
+            <strong style="font-size:18px; color:#2980b9;">⚙ 자동 배정 규칙 설정</strong>
             <span style="font-size: 14px; color: #666; margin-top:5px; display:inline-block;">명렬표 업로드 시 첫 배정 위치를 결정합니다.</span>
             <div style="display:flex; justify-content:center; gap:30px;">
                 <span>남학생 : 현재 반 + <input type="number" id="male-offset" value="1"></span>
@@ -221,8 +237,8 @@
                 <h3>💡 시스템 사용 가이드</h3>
                 <div class="guide-grid">
                     <p>• <b>🔄 자리 이동:</b> 이름을 드래그하여 다른 학생 위에 놓으면 자리가 교체됩니다. 빈 공간에 놓으면 이동합니다.</p>
-                    <p>• <b>⚠️ 삭제 복구:</b> 전학예정으로 삭제한 경우 [되돌리기]나 [메모 초기화]로 다시 복구할 수 있습니다.</p>
-                    <p>• <b>🖱️ 학생 메모:</b> 학생 이름에 마우스 우클릭하면 '특/부/행' 등 다양한 메모를 중복으로 선택/입력할 수 있습니다.</p>
+                    <p>• <b>⚠ 삭제 복구:</b> 전학예정으로 삭제한 경우 [되돌리기]나 [메모 초기화]로 다시 복구할 수 있습니다.</p>
+                    <p>• <b>🖱 학생 메모:</b> 학생 이름에 마우스 우클릭하면 '특/부/행' 등 다양한 메모를 중복으로 선택/입력할 수 있습니다.</p>
                     <p>• <b>📊 통계 기준:</b> [특·부·행] 합계는 중복 체크된 학생도 실제 1명으로 정확히 계산됩니다.</p>
                 </div>
             </div>
@@ -231,14 +247,16 @@
                 <div class="file-upload-box">
                     <div class="file-upload-box-main-content" onclick="document.getElementById('fileInput').click()">
                         <div style="font-size: 26px; margin-bottom: 5px;">📤</div>
-                        나이스 명렬표 업로드 (생년월일 자동 연동)
+                        나이스 명렬표 업로드 (생년월일·순위 자동 연동)
                         <div class="upload-desc">
-                            <span style="display:block; margin-bottom:5px;">1. 나이스 - 학적 - 기본학적 - 명렬표출력 - 내용선택(성별,생년월일) - 파일저장</span>
-                            <span style="display:block;">2. 하나의 파일에 모든 반의 내용을 합치기 (시트명은 1반, 2반, 3반... 형식으로 설정)</span>
+                            <span style="display:block; margin-bottom:5px;">1. 나이스 명렬표(성명, 성별, 생년월일 포함)를 준비하고 한 파일에 모읍니다.</span>
+                            <span style="display:block; margin-bottom:5px;">2. 시트명은 <b>1반, 2반, 3반...</b> 형식으로 맞춥니다.</span>
+                            <span style="display:block;">3. <b>생년월일</b> 옆 <b>순위</b> 열에 성적 순위를 <b>중복 숫자 없이 숫자로만</b> 적어주세요. (미입력 시 이름순 정렬)</span>
                         </div>
                     </div>
                     <div class="merge-btn-wrapper">
-                       <button type="button" onclick="openMergeModal(event)" class="merge-link-btn" title="별도의 엑셀 파일들을 하나의 파일(시트별)로 합쳐주는 프로그램을 엽니다.">🗂️ 여러 엑셀 파일 하나로 합치기</button>
+                       <button type="button" onclick="downloadUploadTemplate(event)" class="template-link-btn" title="순위가 포함된 업로드 엑셀 양식을 다운로드합니다.">📥 업로드 양식 다운로드</button>
+                       <button type="button" onclick="openMergeModal(event)" class="merge-link-btn" title="별도의 엑셀 파일들을 하나의 파일(시트별)로 합쳐주는 프로그램을 엽니다.">🗂 여러 엑셀 파일 하나로 합치기</button>
                     </div>
                 </div>
                 <input type="file" id="fileInput" style="display:none;" accept=".xlsx, .xls">
@@ -252,7 +270,7 @@
 
 <div id="merge-modal" class="modal-backdrop">
     <div class="modal-content">
-        <h3>🗂️ 여러 엑셀 파일 하나로 합치기</h3>
+        <h3>🗂 여러 엑셀 파일 하나로 합치기</h3>
         <p>병합할 모든 엑셀 파일들을 선택해주세요. 각 파일의 **첫 번째 시트**들이 '통합본.xlsx'라는 하나의 파일에 모두 합쳐져 다운로드됩니다.</p>
         <input type="file" id="merge-file-input" multiple accept=".xlsx, .xls">
         <div class="modal-actions">
@@ -269,7 +287,7 @@
     <div onclick="toggleProp('isTwin')">쌍(쌍둥이) <span id="chk-twin"></span></div>
     <div onclick="toggleProp('isSingle')">한(한부모) <span id="chk-single"></span></div>
     <div onclick="toggleProp('isTransfer')">전(전학예정) <span id="chk-transfer"></span></div>
-    <div onclick="askCustomMemo()">기타 직접입력 ✍️</div>
+    <div onclick="askCustomMemo()">기타 직접입력 ✍</div>
     <div onclick="updateStudentProp('clear')" style="color:#e67e22; font-weight:bold;">메모 초기화 🧹</div>
     <div onclick="deleteStudent()" style="color:#e74c3c; font-weight:bold;">학생 삭제 ❌</div>
 </div>
@@ -278,6 +296,22 @@
     let currentCount, nextCount, maleOffset, femaleOffset, students = [], initialStudents = [], birthData = {}, storage = { 1: null, 2: null }, movedStudentIds = [], selectedStudentId = null, draggedId = null;
     let historyStack = []; 
     const banNames = ["가", "나", "다", "라", "마", "바", "사", "아", "자", "차", "카", "타", "파", "하"];
+
+    function downloadUploadTemplate(event) {
+        if (event) event.stopPropagation();
+        const wb = XLSX.utils.book_new();
+        const sheetCount = Math.max(1, currentCount || 1);
+        for (let i = 1; i <= sheetCount; i++) {
+            const aoa = [
+                ["성명", "성별", "생년월일", "순위"],
+                ["홍길동", "남", "160315", 1],
+                ["김영희", "여", "160522", 2],
+                ["이철수", "남", "160810", 3]
+            ];
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), i + "반");
+        }
+        XLSX.writeFile(wb, "반편성_업로드_양식.xlsx");
+    }
 
     function startApp() {
         currentCount = parseInt(document.getElementById('current-count').value);
@@ -326,7 +360,7 @@
     function undoMove() { if (historyStack.length === 0) return; const lastState = JSON.parse(historyStack.pop()); students = lastState.students; document.getElementById('conflict-rules').value = lastState.conflictRules; renderTable(); }
     function formatBirth(str) { if(!str) return ""; let clean = str.toString().replace(/[^0-9]/g, ''); if(clean.length === 8) return clean.substring(2); return clean; }
     function getNote(s) { let notes = []; if(s.memos.includes('특')) notes.push('특수'); if(s.memos.includes('부')) notes.push('부진아'); if(s.memos.includes('행')) notes.push('행동과잉'); if(s.isTwin) notes.push('쌍둥이'); if(s.isSingle) notes.push('한부모'); if(s.isTransfer) notes.push('전학예정'); if(s.customMemo) notes.push(s.customMemo); return notes.join(', '); }
-    function addStudentManual() { pushHistory(); const name = document.getElementById('add-name').value.trim(); const gender = document.getElementById('add-gender').value; const cBan = parseInt(document.getElementById('add-cban').value); if(!name || isNaN(cBan)) return; const newSt = { id: `s-${Math.random()}`, name, gender, cBan, cNo: 99, nBanName: banNames[0], memos: [], customMemo: "", isTwin: false, isSingle: false, isTransfer: false, initialNBanName: banNames[0], timestamp: Date.now() }; students.push(newSt); renderTable(); }
+    function addStudentManual() { pushHistory(); const name = document.getElementById('add-name').value.trim(); const gender = document.getElementById('add-gender').value; const cBan = parseInt(document.getElementById('add-cban').value); if(!name || isNaN(cBan)) return; const newSt = { id: `s-${Math.random()}`, name, gender, cBan, cNo: 99, rank: null, nBanName: banNames[0], memos: [], customMemo: "", isTwin: false, isSingle: false, isTransfer: false, initialNBanName: banNames[0], timestamp: Date.now() }; students.push(newSt); renderTable(); }
 
     document.getElementById('fileInput').onchange = (e) => {
         const reader = new FileReader();
@@ -336,15 +370,42 @@
             for (let i = 1; i <= currentCount; i++) {
                 const sheet = workbook.Sheets[i + "반"]; if (!sheet) continue;
                 let rows = XLSX.utils.sheet_to_json(sheet);
-                let mCount = 0, fCount = 0;
+                
+                let parsedRows = [];
                 rows.forEach((s, idx) => {
                     const rawName = (s['성명']||s['이름']||'').toString().trim(); if(!rawName) return;
                     const gender = (s['성별']||'').includes('여') ? '여' : '남';
                     const rawBirth = (s['생년월일']||s['주민등록번호']||'').toString().trim();
                     if(rawBirth) birthData[rawName.replace(/\s+/g, '')] = formatBirth(rawBirth);
-                    let offset = (gender === '남') ? maleOffset : femaleOffset;
-                    let targetIdx = ((i - 1) + offset + (gender === '남' ? mCount++ : fCount++)) % nextCount;
-                    students.push({ id: `s-${Math.random()}`, name: rawName, gender, cBan: i, cNo: idx + 1, nBanName: banNames[targetIdx], memos: [], customMemo: "", isTwin: false, isSingle: false, isTransfer: false, initialNBanName: banNames[targetIdx], timestamp: Date.now() + idx });
+                    
+                    // 생년월일 옆 순위(성적) 파싱 (입력 안되어 있을 경우 null)
+                    const rawRank = s['순위'] !== undefined ? s['순위'] : (s['성적'] !== undefined ? s['성적'] : s['석차']);
+                    const parsedRank = (rawRank !== undefined && rawRank !== null && rawRank.toString().trim() !== '' && !isNaN(Number(rawRank))) ? Number(rawRank) : null;
+                    
+                    parsedRows.push({
+                        rawName,
+                        gender,
+                        cNo: idx + 1,
+                        rank: parsedRank
+                    });
+                });
+
+                // 순위(성적) 오름차순 정렬, 미입력 시 이름 순서(가나다순)로 정렬
+                parsedRows.sort((a, b) => {
+                    if (a.rank !== null && b.rank !== null) {
+                        if (a.rank !== b.rank) return a.rank - b.rank;
+                        return a.rawName.localeCompare(b.rawName, 'ko');
+                    }
+                    if (a.rank !== null && b.rank === null) return -1;
+                    if (a.rank === null && b.rank !== null) return 1;
+                    return a.rawName.localeCompare(b.rawName, 'ko');
+                });
+
+                let mCount = 0, fCount = 0;
+                parsedRows.forEach((p, sortIdx) => {
+                    let offset = (p.gender === '남') ? maleOffset : femaleOffset;
+                    let targetIdx = ((i - 1) + offset + (p.gender === '남' ? mCount++ : fCount++)) % nextCount;
+                    students.push({ id: `s-${Math.random()}`, name: p.rawName, gender: p.gender, cBan: i, cNo: p.cNo, rank: p.rank, nBanName: banNames[targetIdx], memos: [], customMemo: "", isTwin: false, isSingle: false, isTransfer: false, initialNBanName: banNames[targetIdx], timestamp: Date.now() + sortIdx });
                 });
             }
             initialStudents = JSON.parse(JSON.stringify(students));
@@ -434,8 +495,7 @@
                         
                         html += `<div class="student ${s.gender==='남'?'male':'female'} ${isDup?'duplicate-name':''} ${isConflict?'conflict-warning':''} ${movedStudentIds.includes(s.id)?'just-moved':''} ${s.isTransfer?'st-transfer':''}" draggable="true" id="${s.id}" ondragstart="draggedId=this.id; event.stopPropagation();" oncontextmenu="showMenu(event, '${s.id}')">`;
                         html += `${s.name}${tags.length > 0 ? ` <span style="font-size:11px; font-weight:normal;">(${tags.join(',')})</span>` : ''}`;
-                        html += `<div style="font-size:10px; font-weight:normal; margin-top:2px;">${s.customMemo ? `<span style="color:#e67e22; font-weight:bold;">${s.customMemo}</span>
-` : ''}${birthData[matchKey]||''}</div></div>`;
+                        html += `<div style="font-size:10px; font-weight:normal; margin-top:2px;">${s.customMemo ? `<span style="color:#e67e22; font-weight:bold;">${s.customMemo}</span>\n` : ''}${birthData[matchKey]||''}</div></div>`;
                     });
                     html += `</div>`;
                 });
@@ -477,7 +537,10 @@
             for(let i=0; i<maxRow; i++) {
                 const m = malesForExport[i] || {}; const f = femalesForExport[i] || {};
                 const mK = m.name ? m.name.replace(/\s+/g, '') : ""; const fK = f.name ? f.name.replace(/\s+/g, '') : "";
-                aoa.push([m.cNo||"", m.name||"", m.id ? posMap[m.id] : "", m.nBanName||"", birthData[mK]||"", m.name ? getNote(m) : "", "", f.cNo||"", f.name||"", f.id ? posMap[f.id] : "", f.nBanName||"", birthData[fK]||"", f.name ? getNote(f) : ""]);
+                // 업로드된 순위(rank)가 있으면 그대로 표기, 없으면 기존 산출 순위(posMap) 표기
+                const mRankVal = m.id ? (m.rank !== null && m.rank !== undefined ? m.rank : posMap[m.id]) : "";
+                const fRankVal = f.id ? (f.rank !== null && f.rank !== undefined ? f.rank : posMap[f.id]) : "";
+                aoa.push([m.cNo||"", m.name||"", mRankVal, m.nBanName||"", birthData[mK]||"", m.name ? getNote(m) : "", "", f.cNo||"", f.name||"", fRankVal, f.nBanName||"", birthData[fK]||"", f.name ? getNote(f) : ""]);
             }
             XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), b + "반");
         }
@@ -649,6 +712,20 @@
             twinSame.forEach(group => {
                 if(new Set(group.map(n => realStudents.find(s=>s.name === n)?.nBanName).filter(b=>b)).size > 1) penalty += 10000000000;
             });
+
+            // 마지막 우선순위: 성적(순위) 반별 균등 분산
+            const rankedStudents = realStudents.filter(s => s.rank !== null && s.rank !== undefined);
+            if (rankedStudents.length > 0) {
+                const globalAvgRank = rankedStudents.reduce((acc, s) => acc + s.rank, 0) / rankedStudents.length;
+                for (let j = 0; j < nextCount; j++) {
+                    const banRanked = realStudents.filter(s => s.nBanName === banNames[j] && s.rank !== null && s.rank !== undefined);
+                    if (banRanked.length > 0) {
+                        const banAvgRank = banRanked.reduce((acc, s) => acc + s.rank, 0) / banRanked.length;
+                        penalty += Math.pow(banAvgRank - globalAvgRank, 2) * 10;
+                    }
+                }
+            }
+
             return penalty;
         };
 
@@ -722,8 +799,9 @@
             if(changed) s.nBanName = changed.nBanName;
         });
 
-        if(currentPenalty === 0) alert("완벽한 스마트 배정에 성공했습니다!\n(모든 조건 충족, 페널티 0점)");
-        else alert(`스마트 배정이 최적화되어 완료되었습니다!\n(최소 페널티 도출: ${currentPenalty}점)`);
+        const finalDisplayPenalty = Math.round(currentPenalty * 100) / 100;
+        if(finalDisplayPenalty === 0) alert("완벽한 스마트 배정에 성공했습니다!\n(모든 조건 충족, 페널티 0점)");
+        else alert(`스마트 배정이 최적화되어 완료되었습니다!\n(최소 페널티 도출: ${finalDisplayPenalty}점)`);
         
         renderTable();
     }
